@@ -1,2 +1,2 @@
-# souffle-lang-tutorial
-examples from https://souffle-lang.github.io/tutorial
+# Soufflé Tutorial
+examples from [Soufflé - Tutorial](https://souffle-lang.github.io/tutorial)
