@@ -1,0 +1,72 @@
+.decl edge(n: symbol, m: symbol)
+edge("a", "b").
+edge("b", "c").
+edge("c", "b").
+edge("c", "d").
+
+.decl reachable (n: symbol, m: symbol)
+reachable(x, y):- edge(x, y).                  // base rule
+reachable(x, z):- edge(x, y), reachable(y, z). // inductive rule
+.output reachable
+
+// reachable
+// n       m
+// ===============
+// a       b
+// a       c
+// a       d
+// b       b
+// b       c
+// b       d
+// c       b
+// c       c
+// c       d
+// ===============
+
+.decl scc(x: symbol, y: symbol)
+scc(x, y) :- reachable(x, y), reachable(y, x).
+.output scc
+
+// scc
+// x       y
+// ===============
+// b       b
+// b       c
+// c       b
+// c       c
+// ===============
+
+// a node is cyclic if it can reach itself
+.decl cyclic(n: symbol)
+cyclic(x) :- reachable(x, x).
+.output cyclic
+
+// cyclic
+// n
+// ===============
+// b
+// c
+// ===============
+
+// the graph is cyclic if any node is cyclic
+// empty relation has_cycle() is true if there is a cycle in the graph
+.decl has_cycle()
+has_cycle() :- cyclic(_).
+.output has_cycle
+
+// has_cycle
+
+// ===============
+// ()
+// ===============
+
+// acyclic = no cyclic nodes
+// empty relation acyclic() is true if there is no cycle in the graph
+.decl acyclic()
+acyclic() :- !has_cycle().
+.output acyclic
+
+// acyclic
+
+// ===============
+// ===============
