@@ -1,0 +1,68 @@
+// Control flow graph (Edge facts):
+//
+//              +-------+
+//              | start |
+//              +-------+
+//                  |
+//                  v
+//   +------------>+----+
+//   |             | b1 |
+//   |             +----+
+//   |             /    \
+//   |            v      v
+//   |      +--------+  +----+
+//   |      |   b2   |  | b3 |
+//   |      | gen d1 |  +----+
+//   |      | kill d2|     |
+//   |      +--------+     |
+//   |            \        /
+//   |             v      v
+//   |           +----------+
+//   |           |    b4    |
+//   |           |  gen d2  |
+//   |           |  kill d1 |
+//   |           +----------+
+//   |             /      \
+//   +------------+        v
+//   (back edge)         +-----+
+//                       | end |
+//                       +-----+
+//
+// Legend:
+//   gen  = GenDef  (definition created in the block)
+//   kill = KillDef (definition invalidated by the block)
+//
+.decl Edge(n: symbol, m: symbol)
+Edge("start", "b1").
+Edge("b1", "b2").
+Edge("b1", "b3").
+Edge("b2", "b4").
+Edge("b3", "b4").
+Edge("b4", "b1").
+Edge("b4", "end").
+
+.decl GenDef(n: symbol, d:symbol)
+GenDef("b2", "d1").
+GenDef("b4", "d2").
+
+.decl KillDef(n: symbol, d:symbol)
+KillDef("b4", "d1").
+KillDef("b2", "d2").
+
+.decl Reachable(n: symbol, d:symbol)
+Reachable(u,d) :- GenDef(u,d).
+Reachable(v,d) :- Edge(u,v), Reachable(u,d), !KillDef(u,d).
+
+.output Reachable
+
+// Reachable
+// n       d
+// ===============
+// b1      d2
+// b2      d1
+// b2      d2
+// b3      d2
+// b4      d1
+// b4      d2
+// end     d2
+// ===============
