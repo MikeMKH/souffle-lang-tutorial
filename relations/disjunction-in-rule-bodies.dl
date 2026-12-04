@@ -1,0 +1,17 @@
+.decl edge(x:number, y:number)
+edge(1,2). edge(2,3).
+
+.decl path(x:number, y:number)
+path(x,y) :-
+  edge(x,y);
+  edge(x,q), path(q,y).
+
+.output path
+
+// path
+// x       y
+// ===============
+// 1       2
+// 1       3
+// 2       3
+// ===============

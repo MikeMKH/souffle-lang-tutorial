@@ -1,0 +1,14 @@
+.decl edge(a:symbol, b:symbol)
+edge("a", "b").
+edge("b", "c").
+edge("c", "d").
+
+.output edge
+
+// edge
+// a       b
+// ===============
+// a       b
+// b       c
+// c       d
+// ===============
