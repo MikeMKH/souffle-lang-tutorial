@@ -1,0 +1,47 @@
+.decl A(x: symbol)
+A("a"). A("b"). A("c"). A("d").
+
+.decl B(x: symbol, y: number)
+B(x, autoinc()) :- A(x).
+.output B
+
+// B
+// x       y
+// ===============
+// a       0
+// b       1
+// c       2
+// d       3
+// ===============
+
+.decl Succ(x: symbol, y: symbol)
+Succ(x, y) :- B(x, n), B(y, m), m = n + 1.
+.output Succ
+
+// Succ
+// x       y
+// ===============
+// a       b
+// b       c
+// c       d
+// ===============
+
+.decl First(x: symbol)
+First(x) :- A(x), ! Succ(_, x).
+.output First
+
+// First
+// x
+// ===============
+// a
+// ===============
+
+.decl Last(x: symbol)
+Last(x) :- A(x), ! Succ(x, _).
+.output Last
+
+// Last
+// x
+// ===============
+// d
+// ===============
