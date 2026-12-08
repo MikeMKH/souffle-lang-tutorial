@@ -1,0 +1,14 @@
+.decl Car(name: symbol, color:symbol)
+Car("Audi", "blue").
+Car("VW", "red").
+Car("Honda", "blue").
+
+.decl BlueCarCount(x: number)
+BlueCarCount(c) :- c = count:{Car(_,"blue")}.
+.output BlueCarCount
+
+// BlueCarCount
+// x
+// ===============
+// 2
+// =============== 

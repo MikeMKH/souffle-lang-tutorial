@@ -1,0 +1,23 @@
+.decl A(n:number)
+A(1). A(10). A(100).
+A(5). A(50). A(-100).
+
+.decl MinA(x: number)
+MinA(y) :- y = min x:{A(x)}.
+.output MinA
+
+// MinA
+// x
+// ===============
+// -100
+// ===============
+
+.decl SumA(x: number)
+SumA(y) :- y = sum x:{A(x)}.
+.output SumA
+
+// SumA
+// x
+// ===============
+// 66
+// ===============

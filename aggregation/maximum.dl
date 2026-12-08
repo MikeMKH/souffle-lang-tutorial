@@ -1,0 +1,18 @@
+.decl A(n:number)
+A(1). A(10). A(100).
+A(5). A(50). A(-100).
+
+.decl MaxA(x: number)
+MaxA(y) :- y = max x:{A(x)}.
+.output MaxA
+
+// MaxA
+// x
+// ===============
+// 100
+// ===============
+
+// you cannot return a witness for the maximum value of the first argument
+// it will not compile
+// .decl MaxA(x: number,w:symbol)
+// MaxA(y, w) :- y = max x:{A(x, w)}.
