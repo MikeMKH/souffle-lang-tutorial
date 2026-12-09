@@ -1,0 +1,23 @@
+// A(p)      Pair(Ref, a, b)
+// p=1  -->  1: [1, 2]
+// p=2  -->  2: [3, 4]
+// p=3  -->  3: [4, 5]
+.type Pair = [a:number, b:number]
+.decl A(p: Pair)
+A([1,2]).
+A([3,4]).
+A([4,5]).
+
+// cannot use output directive on records,
+// so we unpack the record by dereferencing it into ordinary columns to output it
+.decl Flatten(a:number, b:number)
+Flatten(a,b) :- A([a,b]).
+.output Flatten
+
+// Flatten
+// a       b
+// ===============
+// 1       2
+// 3       4
+// 4       5
+// ===============

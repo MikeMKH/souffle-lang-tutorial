@@ -1,0 +1,65 @@
+// L(l)      IntList(Ref, next, x)
+// l=1  -->  1: [nil, 10]
+// l=2  -->  2: [1,   20]
+// l=3  -->  3: [2,   30]
+//
+// 3:30 --> 2:20 --> 1:10 --> nil
+.type IntList = [next: IntList, x: number]
+.decl L(l: IntList)
+L([nil,10]).
+L([r1,x+10]) :- L(r1), r1=[_,x], x < 30.
+
+// cannot use output directive on records,
+// so we unpack the record by dereferencing it into an ordinary column to output it
+.decl Flatten(x: number)
+Flatten(x) :- L([_,x]).
+.output Flatten
+
+// Flatten
+// x
+// ===============
+// 10
+// 20
+// 30
+// ===============
+
+// Sub(l): every list in L plus every tail reachable by following `next`.
+//
+//   L(3) --> Sub(3) --next--> Sub(2) --next--> Sub(1) --next--> Sub(nil)
+//   3:[2,30]                  2:[1,20]         1:[nil,10]
+//
+// Bottom-up evaluation needs every tail as a join key for Map.
+.decl Sub(l: IntList)
+Sub(l) :- L(l).
+Sub(n) :- Sub(l), l = [n, _].
+
+// F(x, y): the element function, y = f(x), as a lookup table.
+// Datalog can't take a function as a parameter, so F stands in for `f`.
+// It keeps Map generic: to change the mapping, edit only this rule.
+.decl F(x: number, y: number)
+F(x, x*2) :- Sub(l), l = [_, x].
+
+// Map(in, out): `out` is `in` with F applied to every element.
+//
+//   in            F(x,y)       out
+//   nil                        nil              (base case)
+//   1:[nil,10]    F(10,20)     a:[nil, 20]
+//   2:[1,  20]    F(20,40)     b:[a,   40]      a = Map of the tail
+//   3:[2,  30]    F(30,60)     c:[b,   60]      b = Map of the tail
+//
+//   out = [ Map(next), F(x) ]   built from the tail up
+.decl Map(in: IntList, out: IntList)
+Map(nil, nil).
+Map(l, [m, y]) :- Sub(l), l = [n, x], Map(n, m), F(x, y).
+
+.decl Out(x: number)
+Out(y) :- L(l), Map(l, [_, y]).
+.output Out
+
+// Out
+// x
+// ===============
+// 20
+// 40
+// 60
+// ===============
