@@ -1,0 +1,21 @@
+// declaration of relation A
+.decl A(x:number, y:number)
+// facts or relation A
+// these are rules of the form A(1,2) ⇐ true
+A(1,2). A(2,3).
+
+// declaration of relation B
+.decl B(x:number, y:number)
+// rules of relation B
+B(x,y) :- A(x,y).
+B(x,z) :- A(x,y), B(y,z).
+
+.output B
+
+// B
+// x       y
+// ===============
+// 1       2
+// 1       3
+// 2       3
+// ===============
