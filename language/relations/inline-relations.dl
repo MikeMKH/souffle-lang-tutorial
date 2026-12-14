@@ -1,0 +1,19 @@
+.decl natural_number(x:number)
+natural_number(0).
+natural_number(x+1) :- natural_number(x), x < 10000.
+
+.decl natural_pairs(x:number, y:number) inline
+natural_pairs(x,y) :- natural_number(x), natural_number(y).
+
+.decl query(x:number)
+query(x) :- natural_pairs(x,y), x < 5, y < x.
+.output query
+
+// query
+// x
+// ===============
+// 1
+// 2
+// 3
+// 4
+// ===============

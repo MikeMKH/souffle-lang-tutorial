@@ -1,0 +1,17 @@
+// if you do not specify the relation type, it will default to btree
+.decl A(x:number, y:symbol) btree
+A(6,"f"). A(4,"d"). A(5,"e").
+A(1,"a"). A(2,"b"). A(3,"c").
+
+.output A
+
+// A
+// x       y
+// ===============
+// 1       a
+// 2       b
+// 3       c
+// 4       d
+// 5       e
+// 6       f
+// ===============
