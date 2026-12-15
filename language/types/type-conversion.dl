@@ -1,0 +1,23 @@
+.type Variable <: symbol
+.type StackIndex <: symbol
+.type VariableOrStackIndex = Variable | StackIndex
+
+.decl A(a: VariableOrStackIndex)
+A("x"). A("y"). A("z"). A("0"). A("1"). A("2").
+
+.decl B(a: Variable)
+B("x"). B("y"). B("z").
+
+B(as(a, Variable)) :- A(a).
+.output B
+
+// B
+// a
+// ===============
+// x
+// y
+// z
+// 0
+// 1
+// 2
+// ===============

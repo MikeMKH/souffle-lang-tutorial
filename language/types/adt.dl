@@ -1,0 +1,48 @@
+.type Expression = Number { x : number }
+                 | Variable { v : symbol}
+                 | Add {e_1 : Expression, e_2 :Expression}
+                 | Imaginary {}
+
+.decl A(x:Expression)
+.output A
+A($Number(10)).
+A($Add($Number(10),$Imaginary())).
+A($Add($Number(10), $Variable("x"))).
+A($Number(x+1)) :- A($Number(x)), x < 20.
+
+// A
+// x
+// ===============
+// $Number(10)
+// $Add($Number(10), $Imaginary)
+// $Add($Number(10), $Variable(x))
+// $Number(11)
+// $Number(12)
+// $Number(13)
+// $Number(14)
+// $Number(15)
+// $Number(16)
+// $Number(17)
+// $Number(18)
+// $Number(19)
+// $Number(20)
+// ===============
+
+.type OuterType = Num { n: number }
+                | Sym { s: symbol }
+.comp MyComponent {
+	.type InnerType = Num { n: number }
+                  | Sym { s: symbol }
+}
+.init component = MyComponent
+.decl Relation(x:component.InnerType)
+.output Relation
+Relation($component.Num(10)).
+Relation($component.Sym("x")).
+
+// Relation
+// x
+// ===============
+// $component.Num(10)
+// $component.Sym(x)
+// ===============

@@ -1,0 +1,33 @@
+.type List = [
+    head : number,
+    tail : List
+]
+.decl A(x : List)
+A(nil).
+A([1,nil]).
+A([2,[3,nil]]).
+.output A
+
+// A
+// x
+// ===============
+// nil
+// [1, nil]
+// [2, [3, nil]]
+// ===============
+
+.type IntList = [next: IntList, x: number]
+.decl L(l: IntList)
+L([nil,10]).
+L([r1,x+10]) :- L(r1), r1=[_r2,x], x < 30.
+
+.decl Flatten(x: number)
+Flatten(x) :- L([_,x]).
+.output Flatten
+
+// Flatten
+// x
+// ===============
+// 10
+// 20
+// 30

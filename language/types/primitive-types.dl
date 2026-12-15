@@ -1,0 +1,23 @@
+.decl Name(n: symbol)
+Name("Hans"). Name("Gretl").
+
+.decl Translate(n: symbol , o: number)
+.output Translate
+Translate(x,ord(x)) :- Name(x).
+
+// Translate
+// n       o
+// ===============
+// Hans    0
+// Gretl   1
+// ===============
+
+.decl Magic(x:number, y:unsigned, z:float)
+Magic(-1,1,2.718).
+.output Magic
+
+// Magic
+// x       y       z
+// ===============
+// -1      1       2.718
+// ===============

@@ -1,0 +1,18 @@
+.type City <: symbol
+.type Town <: symbol
+.type Village <: symbol
+.type Place = City | Town | Village
+.decl Data(c:City, t:Town, v:Village)
+Data("Sydney", "Ballina", "Glenrowan").
+
+.decl Location(p:Place)
+.output Location
+Location(p) :- Data(p,_,_); Data(_,p,_); Data(_,_,p).
+
+// Location
+// p
+// ===============
+// Sydney
+// Ballina
+// Glenrowan
+// ===============
