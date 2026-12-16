@@ -1,0 +1,76 @@
+// Num(x): the domain [1,46]
+.decl Num(x: number)
+Num(x) :- x = range(1, 47).
+
+// Fizz/Buzz: multiples of 3 and 5, grounded by Num
+.decl Fizz(x: number)
+Fizz(x) :- Num(x), x % 3 = 0.
+
+.decl Buzz(x: number)
+Buzz(x) :- Num(x), x % 5 = 0.
+
+// Result(x, s): the FizzBuzz answer for each number.
+// The four cases are mutually exclusive, so each x gets exactly one row.
+//
+//   Fizz(x)  Buzz(x)   s
+//   true     true      "FizzBuzz"
+//   true     false     "Fizz"
+//   false    true      "Buzz"
+//   false    false     to_string(x)
+.decl Result(x: number, s: symbol)
+Result(x, "FizzBuzz")   :- Fizz(x), Buzz(x).
+Result(x, "Fizz")       :- Fizz(x), !Buzz(x).
+Result(x, "Buzz")       :- Buzz(x), !Fizz(x).
+Result(x, to_string(x)) :- Num(x), !Fizz(x), !Buzz(x).
+.output Result
+
+// Result
+// x       s
+// ===============
+// 1       1
+// 2       2
+// 3       Fizz
+// 4       4
+// 5       Buzz
+// 6       Fizz
+// 7       7
+// 8       8
+// 9       Fizz
+// 10      Buzz
+// 11      11
+// 12      Fizz
+// 13      13
+// 14      14
+// 15      FizzBuzz
+// 16      16
+// 17      17
+// 18      Fizz
+// 19      19
+// 20      Buzz
+// 21      Fizz
+// 22      22
+// 23      23
+// 24      Fizz
+// 25      Buzz
+// 26      26
+// 27      Fizz
+// 28      28
+// 29      29
+// 30      FizzBuzz
+// 31      31
+// 32      32
+// 33      Fizz
+// 34      34
+// 35      Buzz
+// 36      Fizz
+// 37      37
+// 38      38
+// 39      Fizz
+// 40      Buzz
+// 41      41
+// 42      Fizz
+// 43      43
+// 44      44
+// 45      FizzBuzz
+// 46      46
+// ===============
