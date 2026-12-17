@@ -1,0 +1,12 @@
+.decl A, B(x:number, y:number)
+A(1,2). A(2,3).
+B(x,y) :- A(x,y).
+B(x,z) :- A(x,y), B(y,z).
+.output B
+
+// B
+// x       y
+// ===============
+// 1       2
+// 1       3
+// 2       3
