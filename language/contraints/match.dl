@@ -1,0 +1,16 @@
+.decl inputData(t:symbol)
+inputData("aaaa").
+inputData("abba").
+inputData("bcab").
+inputData("bdab").
+
+.decl outputData(t:symbol)
+.output outputData
+outputData(x) :- inputData(x), match("a.*",x).
+
+// outputData
+// t
+// ===============
+// aaaa
+// abba
+// ===============
